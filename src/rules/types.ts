@@ -35,7 +35,7 @@ export interface MigrationWarning {
 export interface MigrationRule {
   readonly id: string;
   readonly description: string;
-  check(sql: string, dialect: 'postgres' | 'sqlite'): MigrationWarning | null;
+  check(sql: string, dialect: 'postgres' | 'sqlite' | 'mysql'): MigrationWarning | null;
 }
 
 export function parseSqlSchema(sql: string): SqlSchema {
