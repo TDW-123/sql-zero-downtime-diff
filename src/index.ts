@@ -2,7 +2,7 @@ import { createDefaultRules, parseSqlSchema } from './rules/registry.js';
 import type { MigrationRule, MigrationWarning } from './rules/types.js';
 
 export interface DiffResult {
-  readonly dialect: 'postgres' | 'sqlite';
+  readonly dialect: 'postgres' | 'sqlite' | 'mysql';
   readonly safe: boolean;
   readonly statements: readonly string[];
   readonly warnings: readonly MigrationWarning[];
@@ -12,7 +12,7 @@ export interface DiffResult {
 export function diffSchemas(
   fromSql: string,
   toSql: string,
-  options: { readonly dialect?: 'postgres' | 'sqlite' | undefined; readonly rules?: readonly MigrationRule[] | undefined } = {},
+  options: { readonly dialect?: 'postgres' | 'sqlite' | 'mysql' | undefined; readonly rules?: readonly MigrationRule[] | undefined } = {},
 ): DiffResult {
   const dialect = options.dialect ?? 'postgres';
   const rules = options.rules ?? createDefaultRules();
@@ -72,7 +72,7 @@ export function diffSchemas(
 }
 
 export {
-  createDefaultRules, dropDestructiveRule, foreignKeyNotValidRule, nonConcurrentIndexRule,
-  notNullNoDefaultRule, parseSqlSchema, typeNarrowingRule, volatileDefaultRule,
+  createDefaultRules, dropDestructiveRule, foreignKeyNotValidRule, mysqlOnlineDdlRule,
+  nonConcurrentIndexRule, notNullNoDefaultRule, parseSqlSchema, typeNarrowingRule, volatileDefaultRule,
 } from './rules/registry.js';
 export type { MigrationRule, MigrationWarning, SqlColumn, SqlIndex, SqlSchema, SqlTable } from './rules/types.js';

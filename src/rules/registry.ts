@@ -1,5 +1,6 @@
 import { dropDestructiveRule } from './drop-destructive.js';
 import { foreignKeyNotValidRule } from './foreign-key-not-valid.js';
+import { mysqlOnlineDdlRule } from './mysql-online-ddl.js';
 import { nonConcurrentIndexRule } from './non-concurrent-index.js';
 import { notNullNoDefaultRule } from './not-null-no-default.js';
 import { typeNarrowingRule } from './type-narrowing.js';
@@ -14,9 +15,10 @@ export function createDefaultRules(): MigrationRule[] {
     typeNarrowingRule,
     volatileDefaultRule,
     foreignKeyNotValidRule,
+    mysqlOnlineDdlRule,
   ];
 }
 
-export { dropDestructiveRule, foreignKeyNotValidRule, nonConcurrentIndexRule, notNullNoDefaultRule, typeNarrowingRule, volatileDefaultRule };
+export { dropDestructiveRule, foreignKeyNotValidRule, mysqlOnlineDdlRule, nonConcurrentIndexRule, notNullNoDefaultRule, typeNarrowingRule, volatileDefaultRule };
 export { parseSqlSchema } from './types.js';
 export type { MigrationRule, MigrationWarning, SqlColumn, SqlIndex, SqlSchema, SqlTable } from './types.js';
