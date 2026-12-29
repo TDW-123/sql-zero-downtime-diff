@@ -25,6 +25,8 @@ npx sql-zd-diff schema-v1.sql schema-v2.sql --dialect postgres
 npx sql-zd-diff schema-v1.sql schema-v2.sql --json
 ```
 
+Use `--ignore-rule <id>` to suppress a specific rule, for example `--ignore-rule not-null-no-default`. Repeat the option to suppress more than one. Suppressed findings are excluded from the report and from the safety result and exit code; only remaining error findings cause exit 1. Unknown or missing rule IDs are rejected.
+
 ## Contributing
 
 Add a new migration safety rule in 2 minutes — see [CONTRIBUTING.md](CONTRIBUTING.md).
